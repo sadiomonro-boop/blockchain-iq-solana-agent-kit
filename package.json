@@ -1,0 +1,49 @@
+{
+  "name": "blockchain-iq-solana-agent-kit",
+  "version": "1.0.0",
+  "description": "Solana Agent Kit plugin for the Blockchain IQ x402 crypto data API — buy a $0.01 market brief, a $0.05 event-risk calendar, or a $0.06 morning digest, paid in USDC on Solana.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "demo": "npm run build && node scripts/demo.mjs sample",
+    "demo:brief": "npm run build && node scripts/demo.mjs brief",
+    "demo:event-risk": "npm run build && node scripts/demo.mjs event-risk",
+    "demo:digest": "npm run build && node scripts/demo.mjs digest",
+    "test": "npm run build && node --test test/*.test.mjs --test-timeout=60000"
+  },
+  "keywords": [
+    "solana",
+    "solana-agent-kit",
+    "x402",
+    "blockchain-iq",
+    "crypto",
+    "agent"
+  ],
+  "dependencies": {
+    "@scure/base": "^2.4.0",
+    "@solana/kit": "^8.6.0",
+    "@solana/web3.js": "^1.99.0",
+    "@x402/fetch": "^2.32.0",
+    "@x402/svm": "^2.32.0",
+    "ai": "^4.1.5",
+    "bs58": "^6.0.0",
+    "solana-agent-kit": "2.0.10",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  }
+}
