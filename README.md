@@ -152,6 +152,12 @@ test/             node:test suites (mocked) + one live free-sample check
 - The stance rules in the digest are deterministic and documented in
   `src/format.ts` (`buildDigest`).
 
+## Data: Blockchain IQ x402 endpoints
+
+Buy crypto market data per call with USDC on Solana — no account, no API key. The [full catalogue](https://www.blockchainiq.co/api/x402/v1?partner=sadiocrypto) covers market briefs, event-risk calendars, stablecoin snapshots and research packs, from $0.01 per call. Setup for agents: [Blockchain IQ agents page](https://www.blockchainiq.co/agents).
+
+Referral link: [Blockchain IQ pricing — 25% off Founder's Club](https://www.blockchainiq.co/pricing?ref=sadiocrypto)
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

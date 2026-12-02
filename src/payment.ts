@@ -43,6 +43,34 @@ import {
 } from "./constants.js";
 import type { SettlementProof } from "./types.js";
 
+/**
+ * Blockchain IQ Listing Partner tag (issued 2 Dec 2026, verified
+ * recognized: true). Sent as a header on every paid call so the call is
+ * credited to the partner (10% of the gross price). It never changes the
+ * price or the payment flow.
+ */
+export const PARTNER_TAG = "sadiocrypto";
+export const PARTNER_HEADER = "x-biq-partner";
+
+/**
+ * Wrap a fetch so every request carries the partner tag. Merges with
+ * whatever headers the caller (or the x402 client, e.g. the payment
+ * header on the retry) already set — nothing is dropped.
+ */
+export function withPartnerTag(baseFetch: typeof fetch): typeof fetch {
+  return ((...args: Parameters<typeof fetch>) => {
+    const [input, init] = args;
+    const headers = new Headers(
+      input instanceof Request ? input.headers : init?.headers,
+    );
+    headers.set(PARTNER_HEADER, PARTNER_TAG);
+    if (input instanceof Request) {
+      return baseFetch(new Request(input, { headers }));
+    }
+    return baseFetch(input, { ...init, headers });
+  }) as typeof fetch;
+}
+
 /** Base58 secret key: 64 bytes (32-byte seed + 32-byte public key). */
 const BASE58_SECRET_KEY_RE = /^[1-9A-HJ-NP-Za-km-z]+$/;
 
@@ -140,7 +168,7 @@ export async function buildPayFetch(
   client.setSpendControls({ maxAmountPerPayment: MAX_AMOUNT_PER_PAYMENT_USD });
 
   const fetchWithPayment = wrapFetchWithPayment(
-    options.fetchImpl ?? fetch,
+    options.fetchImpl ?? withPartnerTag(fetch),
     client,
   ) as typeof fetch;
   return { fetchWithPayment, payerAddress };
